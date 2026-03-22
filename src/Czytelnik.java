@@ -27,6 +27,22 @@ public class Czytelnik {
         }
     }
 
+    public String getImie() {
+        return imie;
+    }
+
+    public String getNazwisko() {
+        return nazwisko;
+    }
+
+    public int getNumerKarty() {
+        return numerKarty;
+    }
+
+    public int getLiczbaWypozyczen() {
+        return liczbaWypozyczen;
+    }
+
     @Override
     public String toString() {
         return imie + " " + nazwisko + " (Numer karty: " + numerKarty + ")";

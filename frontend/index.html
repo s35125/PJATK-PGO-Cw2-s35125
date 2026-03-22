@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Biblioteka — System Zarządzania</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface2: #334155;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --green: #22c55e;
+            --red: #ef4444;
+            --yellow: #eab308;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            padding: 28px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            margin-top: 6px;
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 22px;
+            border: 2px solid var(--border);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .card .meta {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .badge.available {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge.borrowed {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--red);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* STATS */
+        .stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 26px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-box .label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* FORMS */
+        .form-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .form-panel h2 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group select option {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .btn {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            animation: slideIn 0.3s ease-out, fadeOut 0.3s ease-in 2.7s forwards;
+            max-width: 400px;
+        }
+
+        .toast.success {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .toast.error {
+            background: var(--red);
+            color: #fff;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(30px); }
+        }
+
+        /* CARD ACTIONS */
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .card-actions .btn {
+            padding: 7px 16px;
+            font-size: 0.82rem;
+        }
+
+        /* READER CARD */
+        .reader-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .reader-stats .count {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .reader-stats .count-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .icon-card {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .grid { grid-template-columns: 1fr; }
+            .stats { flex-direction: column; }
+            .form-row { flex-direction: column; }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state .emoji {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Biblioteka</h1>
+    <p>System Zarządzania Książkami i Czytelnikami</p>
+</header>
+
+<div class="container">
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-box">
+            <div class="number" id="stat-total">0</div>
+            <div class="label">Wszystkich książek</div>
+        </div>
+        <div class="stat-box">
+            <div class="number" id="stat-available">0</div>
+            <div class="label">Dostępnych</div>
+        </div>
+        <div class="stat-box">
+            <div class="number" id="stat-borrowed">0</div>
+            <div class="label">Wypożyczonych</div>
+        </div>
+        <div class="stat-box">
+            <div class="number" id="stat-readers">0</div>
+            <div class="label">Czytelników</div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="books">📖 Książki</button>
+        <button class="tab-btn" data-tab="readers">👥 Czytelnicy</button>
+        <button class="tab-btn" data-tab="borrow">🔄 Wypożycz / Zwróć</button>
+        <button class="tab-btn" data-tab="add">➕ Dodaj</button>
+    </div>
+
+    <!-- TAB: BOOKS -->
+    <div id="tab-books" class="tab-content active">
+        <div class="grid" id="books-grid"></div>
+    </div>
+
+    <!-- TAB: READERS -->
+    <div id="tab-readers" class="tab-content">
+        <div class="grid" id="readers-grid"></div>
+    </div>
+
+    <!-- TAB: BORROW / RETURN -->
+    <div id="tab-borrow" class="tab-content">
+        <div class="form-panel">
+            <h2>📤 Wypożycz książkę</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Książka</label>
+                    <select id="borrow-book"></select>
+                </div>
+                <div class="form-group">
+                    <label>Czytelnik</label>
+                    <select id="borrow-reader"></select>
+                </div>
+                <button class="btn btn-primary" onclick="wypozycz()">Wypożycz</button>
+            </div>
+        </div>
+        <div class="form-panel">
+            <h2>📥 Zwróć książkę</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Książka</label>
+                    <select id="return-book"></select>
+                </div>
+                <div class="form-group">
+                    <label>Czytelnik</label>
+                    <select id="return-reader"></select>
+                </div>
+                <button class="btn btn-success" onclick="zwroc()">Zwróć</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: ADD -->
+    <div id="tab-add" class="tab-content">
+        <div class="form-panel">
+            <h2>📕 Dodaj nową książkę</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tytuł</label>
+                    <input type="text" id="add-book-title" placeholder="Tytuł książki">
+                </div>
+                <div class="form-group">
+                    <label>Autor</label>
+                    <input type="text" id="add-book-author" placeholder="Imię i nazwisko autora">
+                </div>
+                <div class="form-group">
+                    <label>Liczba stron</label>
+                    <input type="number" id="add-book-pages" placeholder="np. 350" min="1">
+                </div>
+                <button class="btn btn-primary" onclick="dodajKsiazke()">Dodaj książkę</button>
+            </div>
+        </div>
+        <div class="form-panel">
+            <h2>🧑 Dodaj nowego czytelnika</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Imię</label>
+                    <input type="text" id="add-reader-first" placeholder="Imię">
+                </div>
+                <div class="form-group">
+                    <label>Nazwisko</label>
+                    <input type="text" id="add-reader-last" placeholder="Nazwisko">
+                </div>
+                <div class="form-group">
+                    <label>Numer karty</label>
+                    <input type="number" id="add-reader-card" placeholder="np. 12348" min="1">
+                </div>
+                <button class="btn btn-success" onclick="dodajCzytelnika()">Dodaj czytelnika</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+    // --- TOAST ---
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // --- TABS ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    // --- DATA ---
+    let ksiazki = [];
+    let czytelnicy = [];
+
+    async function fetchData() {
+        try {
+            const [booksRes, readersRes] = await Promise.all([
+                fetch('/api/ksiazki'),
+                fetch('/api/czytelnicy')
+            ]);
+            ksiazki = await booksRes.json();
+            czytelnicy = await readersRes.json();
+            renderAll();
+        } catch (e) {
+            showToast('Błąd połączenia z serwerem', 'error');
+        }
+    }
+
+    function renderAll() {
+        renderBooks();
+        renderReaders();
+        renderSelects();
+        renderStats();
+    }
+
+    // --- STATS ---
+    function renderStats() {
+        const total = ksiazki.length;
+        const available = ksiazki.filter(k => k.dostepna).length;
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-available').textContent = available;
+        document.getElementById('stat-borrowed').textContent = total - available;
+        document.getElementById('stat-readers').textContent = czytelnicy.length;
+    }
+
+    // --- BOOKS ---
+    function renderBooks() {
+        const grid = document.getElementById('books-grid');
+        if (ksiazki.length === 0) {
+            grid.innerHTML = '<div class="empty-state"><div class="emoji">📚</div><p>Brak książek w bibliotece</p></div>';
+            return;
+        }
+        grid.innerHTML = ksiazki.map(k => `
+            <div class="card">
+                <div class="icon-card">📖</div>
+                <h3>${esc(k.tytul)}</h3>
+                <div class="meta">✍️ ${esc(k.autor)}</div>
+                <div class="meta">📄 ${k.liczbaStron} stron</div>
+                <span class="badge ${k.dostepna ? 'available' : 'borrowed'}">
+                    ${k.dostepna ? '✓ Dostępna' : '✗ Wypożyczona'}
+                </span>
+            </div>
+        `).join('');
+    }
+
+    // --- READERS ---
+    function renderReaders() {
+        const grid = document.getElementById('readers-grid');
+        if (czytelnicy.length === 0) {
+            grid.innerHTML = '<div class="empty-state"><div class="emoji">👥</div><p>Brak czytelników</p></div>';
+            return;
+        }
+        grid.innerHTML = czytelnicy.map(c => `
+            <div class="card">
+                <div class="icon-card">🧑</div>
+                <h3>${esc(c.imie)} ${esc(c.nazwisko)}</h3>
+                <div class="meta">🪪 Karta nr: ${c.numerKarty}</div>
+                <div class="reader-stats">
+                    <span class="count">${c.liczbaWypozyczen}</span>
+                    <span class="count-label">wypożyczeń</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // --- SELECTS ---
+    function renderSelects() {
+        const borrowBook = document.getElementById('borrow-book');
+        const returnBook = document.getElementById('return-book');
+        const borrowReader = document.getElementById('borrow-reader');
+        const returnReader = document.getElementById('return-reader');
+
+        const availableBooks = ksiazki.filter(k => k.dostepna);
+        const borrowedBooks = ksiazki.filter(k => !k.dostepna);
+
+        borrowBook.innerHTML = availableBooks.length
+            ? availableBooks.map(k => `<option value="${esc(k.tytul)}">${esc(k.tytul)}</option>`).join('')
+            : '<option value="">— brak dostępnych —</option>';
+
+        returnBook.innerHTML = borrowedBooks.length
+            ? borrowedBooks.map(k => `<option value="${esc(k.tytul)}">${esc(k.tytul)}</option>`).join('')
+            : '<option value="">— brak wypożyczonych —</option>';
+
+        const readerOptions = czytelnicy.length
+            ? czytelnicy.map(c => `<option value="${c.numerKarty}">${esc(c.imie)} ${esc(c.nazwisko)} (${c.numerKarty})</option>`).join('')
+            : '<option value="">— brak czytelników —</option>';
+
+        borrowReader.innerHTML = readerOptions;
+        returnReader.innerHTML = readerOptions;
+    }
+
+    // --- ACTIONS ---
+    async function wypozycz() {
+        const tytul = document.getElementById('borrow-book').value;
+        const numerKarty = document.getElementById('borrow-reader').value;
+        if (!tytul || !numerKarty) { showToast('Wybierz książkę i czytelnika', 'error'); return; }
+
+        try {
+            const res = await fetch('/api/wypozycz', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `tytul=${encodeURIComponent(tytul)}&numerKarty=${encodeURIComponent(numerKarty)}`
+            });
+            const data = await res.json();
+            if (res.ok) { showToast(data.message); fetchData(); }
+            else showToast(data.error, 'error');
+        } catch (e) { showToast('Błąd połączenia', 'error'); }
+    }
+
+    async function zwroc() {
+        const tytul = document.getElementById('return-book').value;
+        const numerKarty = document.getElementById('return-reader').value;
+        if (!tytul || !numerKarty) { showToast('Wybierz książkę i czytelnika', 'error'); return; }
+
+        try {
+            const res = await fetch('/api/zwroc', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `tytul=${encodeURIComponent(tytul)}&numerKarty=${encodeURIComponent(numerKarty)}`
+            });
+            const data = await res.json();
+            if (res.ok) { showToast(data.message); fetchData(); }
+            else showToast(data.error, 'error');
+        } catch (e) { showToast('Błąd połączenia', 'error'); }
+    }
+
+    async function dodajKsiazke() {
+        const tytul = document.getElementById('add-book-title').value.trim();
+        const autor = document.getElementById('add-book-author').value.trim();
+        const liczbaStron = document.getElementById('add-book-pages').value.trim();
+
+        if (!tytul || !autor || !liczbaStron) { showToast('Wypełnij wszystkie pola', 'error'); return; }
+
+        try {
+            const res = await fetch('/api/dodajKsiazke', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `tytul=${encodeURIComponent(tytul)}&autor=${encodeURIComponent(autor)}&liczbaStron=${encodeURIComponent(liczbaStron)}`
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast(data.message);
+                document.getElementById('add-book-title').value = '';
+                document.getElementById('add-book-author').value = '';
+                document.getElementById('add-book-pages').value = '';
+                fetchData();
+            } else showToast(data.error, 'error');
+        } catch (e) { showToast('Błąd połączenia', 'error'); }
+    }
+
+    async function dodajCzytelnika() {
+        const imie = document.getElementById('add-reader-first').value.trim();
+        const nazwisko = document.getElementById('add-reader-last').value.trim();
+        const numerKarty = document.getElementById('add-reader-card').value.trim();
+
+        if (!imie || !nazwisko || !numerKarty) { showToast('Wypełnij wszystkie pola', 'error'); return; }
+
+        try {
+            const res = await fetch('/api/dodajCzytelnika', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `imie=${encodeURIComponent(imie)}&nazwisko=${encodeURIComponent(nazwisko)}&numerKarty=${encodeURIComponent(numerKarty)}`
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast(data.message);
+                document.getElementById('add-reader-first').value = '';
+                document.getElementById('add-reader-last').value = '';
+                document.getElementById('add-reader-card').value = '';
+                fetchData();
+            } else showToast(data.error, 'error');
+        } catch (e) { showToast('Błąd połączenia', 'error'); }
+    }
+
+    // --- UTILS ---
+    function esc(s) {
+        const div = document.createElement('div');
+        div.textContent = s;
+        return div.innerHTML;
+    }
+
+    // --- INIT ---
+    fetchData();
+</script>
+
+</body>
+</html>

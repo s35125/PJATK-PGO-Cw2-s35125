@@ -49,7 +49,7 @@ public class Biblioteka {
         Ksiazka ksiazka = znajdzKsiazkePoTytule(tytul);
         if (ksiazka != null) {
             if (ksiazka.isDostepna()) {
-                ksiazka.wypozycz();
+                ksiazka.wypozycz(czytelnik);
                 czytelnik.zwiekszLiczbeWypozyczen();
                 System.out.println("Książka \"" + tytul + "\" została wypożyczona przez " + czytelnik.toString());
             } else {
@@ -60,13 +60,25 @@ public class Biblioteka {
         }
     }
 
+    public Ksiazka[] getKsiazki() {
+        return ksiazki;
+    }
+
+    public int getLiczbaKsiazek() {
+        return liczbaKsiazek;
+    }
+
     public void zwrocKsiazke(String tytul, Czytelnik czytelnik) {
         Ksiazka ksiazka = znajdzKsiazkePoTytule(tytul);
         if (ksiazka != null) {
             if (!ksiazka.isDostepna()) {
-                ksiazka.zwroc();
-                czytelnik.zmniejszLiczbeWypozyczen();
-                System.out.println("Książka \"" + tytul + "\" została zwrócona przez " + czytelnik.toString());
+                if (ksiazka.getWypozyczajacy() != null && ksiazka.getWypozyczajacy().getNumerKarty() == czytelnik.getNumerKarty()) {
+                    ksiazka.zwroc();
+                    czytelnik.zmniejszLiczbeWypozyczen();
+                    System.out.println("Książka \"" + tytul + "\" została zwrócona przez " + czytelnik.toString());
+                } else {
+                    System.out.println("Książka \"" + tytul + "\" nie może być zwrócona przez " + czytelnik.toString() + " - nie jest jej wypożyczającym.");
+                }
             } else {
                 System.out.println("Książka \"" + tytul + "\" już jest w bibliotece.");
             }
