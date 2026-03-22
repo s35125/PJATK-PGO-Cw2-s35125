@@ -44,4 +44,34 @@ public class Biblioteka {
         }
         return licznik;
     }
+
+    public void wypozyczKsiazke(String tytul, Czytelnik czytelnik) {
+        Ksiazka ksiazka = znajdzKsiazkePoTytule(tytul);
+        if (ksiazka != null) {
+            if (ksiazka.isDostepna()) {
+                ksiazka.wypozycz();
+                czytelnik.zwiekszLiczbeWypozyczen();
+                System.out.println("Książka \"" + tytul + "\" została wypożyczona przez " + czytelnik.toString());
+            } else {
+                System.out.println("Książka \"" + tytul + "\" jest niedostępna.");
+            }
+        } else {
+            System.out.println("Nie znaleziono książki o tytule: " + tytul);
+        }
+    }
+
+    public void zwrocKsiazke(String tytul, Czytelnik czytelnik) {
+        Ksiazka ksiazka = znajdzKsiazkePoTytule(tytul);
+        if (ksiazka != null) {
+            if (!ksiazka.isDostepna()) {
+                ksiazka.zwroc();
+                czytelnik.zmniejszLiczbeWypozyczen();
+                System.out.println("Książka \"" + tytul + "\" została zwrócona przez " + czytelnik.toString());
+            } else {
+                System.out.println("Książka \"" + tytul + "\" już jest w bibliotece.");
+            }
+        } else {
+            System.out.println("Nie znaleziono książki o tytule: " + tytul);
+        }
+    }
 }

@@ -2,76 +2,48 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Ksiazka ksiazka1 = new Ksiazka("Władca Pierścieni", "J.R.R. Tolkien", 1178, true);
-        Ksiazka ksiazka2 = new Ksiazka("Harry Potter i Kamień Filozoficzny", "J.K. Rowling", 328, true);
-        Ksiazka ksiazka3 = new Ksiazka("Wiedźmin: Ostatnie życzenie", "Andrzej Sapkowski", 332, false);
+        System.out.println("=== SCENARIUSZ DZIAŁANIA BIBLIOTEKI ===");
 
+        // 1. Inicjalizacja biblioteki i czytelnika
+        Biblioteka biblioteka = new Biblioteka(10);
+        Czytelnik czytelnik = new Czytelnik("Jan", "Kowalski", 12345, 0);
 
-        System.out.println("--- Test klasy Ksiazka ---");
+        // 2. Dodanie książek
+        System.out.println("\n--- 1. Dodawanie książek do biblioteki ---");
+        biblioteka.dodajKsiazke(new Ksiazka("Wiedźmin: Ostatnie życzenie", "Andrzej Sapkowski", 332, true));
+        biblioteka.dodajKsiazke(new Ksiazka("Władca Pierścieni", "J.R.R. Tolkien", 1178, true));
+        biblioteka.dodajKsiazke(new Ksiazka("Harry Potter i Kamień Filozoficzny", "J.K. Rowling", 328, true));
+        biblioteka.dodajKsiazke(new Ksiazka("Hobbit", "J.R.R. Tolkien", 310, true));
+        System.out.println("Dodano książki.");
 
-        System.out.println("Test metody wypiszInfo()");
-        ksiazka1.wypiszInfo();
-        System.out.println();
-        ksiazka2.wypiszInfo();
-        System.out.println();
-        ksiazka3.wypiszInfo();
-        System.out.println();
-
-        System.out.println("Test metody wypozycz()");
-        ksiazka1.wypozycz();
-        System.out.println();
-
-        System.out.println("Test metody zwroc()");
-        ksiazka1.zwroc();
-        System.out.println();
-
-        System.out.println("Test wypozyczenia już wypożyczonej książki");
-        ksiazka2.wypozycz();
-        ksiazka2.wypozycz();
-        System.out.println();
-
-        System.out.println("Test zwrotu już dostępnej książki");
-        ksiazka3.zwroc();
-        System.out.println();
-
-        System.out.println("--- Test klasy Czytelnik ---");
-        Czytelnik c1 = new Czytelnik("Jan", "Kowalski", 101, 2);
-        Czytelnik c2 = new Czytelnik("Anna", "Nowak", 102, 5);
-
-        System.out.println("Dane pierwszego czytelnika:");
-        c1.wypiszDane();
-        System.out.println("Zwiększenie liczby wypożyczeń dla Jana...");
-        c1.zwiekszLiczbeWypozyczen();
-        c1.wypiszDane();
-        System.out.println();
-
-        System.out.println("Dane drugiego czytelnika:");
-        c2.wypiszDane();
-        System.out.println("Zmniejszenie liczby wypożyczeń dla Anny...");
-        c2.zmniejszLiczbeWypozyczen();
-        c2.wypiszDane();
-
-        System.out.println("--- Test klasy Biblioteka ---");
-        Biblioteka biblioteka = new Biblioteka(5);
-        biblioteka.dodajKsiazke(ksiazka1);
-        biblioteka.dodajKsiazke(ksiazka2);
-        biblioteka.dodajKsiazke(ksiazka3);
-
-        System.out.println("Liczba dostępnych książek: " + biblioteka.policzDostepneKsiazki());
+        // 3. Wypisanie dostępnych książek
+        System.out.println("\n--- 2. Wypisanie dostępnych książek ---");
         biblioteka.wypiszDostepneKsiazki();
 
-        System.out.println("Szukanie książki 'Władca Pierścieni':");
-        Ksiazka znaleziona = biblioteka.znajdzKsiazkePoTytule("Władca Pierścieni");
-        if (znaleziona != null) {
-            znaleziona.wypiszInfo();
-        } else {
-            System.out.println("Nie znaleziono książki.");
-        }
+        // 4. Wypożyczenie książek
+        System.out.println("\n--- 3. Wypożyczanie książek ---");
+        biblioteka.wypozyczKsiazke("Wiedźmin: Ostatnie życzenie", czytelnik);
+        biblioteka.wypozyczKsiazke("Hobbit", czytelnik);
 
-        System.out.println("\nWypożyczanie 'Władca Pierścieni'...");
-        if (znaleziona != null) znaleziona.wypozycz();
+        // Próba wypożyczenia nieistniejącej książki
+        biblioteka.wypozyczKsiazke("Nieistniejący Tytuł", czytelnik);
 
-        System.out.println("Liczba dostępnych książek po wypożyczeniu: " + biblioteka.policzDostepneKsiazki());
+        // 5. Ponowne wypisanie dostępnych książek
+        System.out.println("\n--- 4. Dostępne książki po wypożyczeniu ---");
         biblioteka.wypiszDostepneKsiazki();
+
+        // 6. Informacje o czytelniku
+        System.out.println("\n--- 5. Informacje o czytelniku ---");
+        czytelnik.wypiszDane();
+
+        // 7. Zwrot książki
+        System.out.println("\n--- 6. Zwrot książki ---");
+        biblioteka.zwrocKsiazke("Wiedźmin: Ostatnie życzenie", czytelnik);
+
+        // 8. Ostateczna lista dostępnych książek
+        System.out.println("\n--- 7. Ostateczna lista dostępnych książek ---");
+        biblioteka.wypiszDostepneKsiazki();
+
+        System.out.println("\n=== KONIEC SCENARIUSZA ===");
     }
 }

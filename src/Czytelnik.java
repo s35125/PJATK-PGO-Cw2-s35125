@@ -26,4 +26,9 @@ public class Czytelnik {
             liczbaWypozyczen--;
         }
     }
+
+    @Override
+    public String toString() {
+        return imie + " " + nazwisko + " (Numer karty: " + numerKarty + ")";
+    }
 }
