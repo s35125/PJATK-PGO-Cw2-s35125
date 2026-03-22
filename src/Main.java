@@ -6,6 +6,9 @@ public class Main {
         Ksiazka ksiazka2 = new Ksiazka("Harry Potter i Kamień Filozoficzny", "J.K. Rowling", 328, true);
         Ksiazka ksiazka3 = new Ksiazka("Wiedźmin: Ostatnie życzenie", "Andrzej Sapkowski", 332, false);
 
+
+        System.out.println("--- Test klasy Ksiazka ---");
+
         System.out.println("Test metody wypiszInfo()");
         ksiazka1.wypiszInfo();
         System.out.println();
@@ -29,6 +32,24 @@ public class Main {
 
         System.out.println("Test zwrotu już dostępnej książki");
         ksiazka3.zwroc();
+        System.out.println();
+
+        System.out.println("--- Test klasy Czytelnik ---");
+        Czytelnik c1 = new Czytelnik("Jan", "Kowalski", 101, 2);
+        Czytelnik c2 = new Czytelnik("Anna", "Nowak", 102, 5);
+
+        System.out.println("Dane pierwszego czytelnika:");
+        c1.wypiszDane();
+        System.out.println("Zwiększenie liczby wypożyczeń dla Jana...");
+        c1.zwiekszLiczbeWypozyczen();
+        c1.wypiszDane();
+        System.out.println();
+
+        System.out.println("Dane drugiego czytelnika:");
+        c2.wypiszDane();
+        System.out.println("Zmniejszenie liczby wypożyczeń dla Anny...");
+        c2.zmniejszLiczbeWypozyczen();
+        c2.wypiszDane();
     }
 
 
