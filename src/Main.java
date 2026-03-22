@@ -50,7 +50,28 @@ public class Main {
         System.out.println("Zmniejszenie liczby wypożyczeń dla Anny...");
         c2.zmniejszLiczbeWypozyczen();
         c2.wypiszDane();
+
+        System.out.println("--- Test klasy Biblioteka ---");
+        Biblioteka biblioteka = new Biblioteka(5);
+        biblioteka.dodajKsiazke(ksiazka1);
+        biblioteka.dodajKsiazke(ksiazka2);
+        biblioteka.dodajKsiazke(ksiazka3);
+
+        System.out.println("Liczba dostępnych książek: " + biblioteka.policzDostepneKsiazki());
+        biblioteka.wypiszDostepneKsiazki();
+
+        System.out.println("Szukanie książki 'Władca Pierścieni':");
+        Ksiazka znaleziona = biblioteka.znajdzKsiazkePoTytule("Władca Pierścieni");
+        if (znaleziona != null) {
+            znaleziona.wypiszInfo();
+        } else {
+            System.out.println("Nie znaleziono książki.");
+        }
+
+        System.out.println("\nWypożyczanie 'Władca Pierścieni'...");
+        if (znaleziona != null) znaleziona.wypozycz();
+
+        System.out.println("Liczba dostępnych książek po wypożyczeniu: " + biblioteka.policzDostepneKsiazki());
+        biblioteka.wypiszDostepneKsiazki();
     }
-
-
 }
