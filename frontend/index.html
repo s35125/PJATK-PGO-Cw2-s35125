@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 Biblioteka — System Zarządzania</title>
+    <title>Biblioteka — System Zarządzania</title>
     <style>
         :root {
             --bg: #0f172a;
@@ -382,7 +382,7 @@
 <body>
 
 <header>
-    <h1>📚 Biblioteka</h1>
+    <h1>Biblioteka</h1>
     <p>System Zarządzania Książkami i Czytelnikami</p>
 </header>
 
@@ -410,10 +410,10 @@
 
     <!-- TABS -->
     <div class="tabs">
-        <button class="tab-btn active" data-tab="books">📖 Książki</button>
-        <button class="tab-btn" data-tab="readers">👥 Czytelnicy</button>
-        <button class="tab-btn" data-tab="borrow">🔄 Wypożycz / Zwróć</button>
-        <button class="tab-btn" data-tab="add">➕ Dodaj</button>
+        <button class="tab-btn active" data-tab="books">Książki</button>
+        <button class="tab-btn" data-tab="readers">Czytelnicy</button>
+        <button class="tab-btn" data-tab="borrow">Wypożycz / Zwróć</button>
+        <button class="tab-btn" data-tab="add">Dodaj</button>
     </div>
 
     <!-- TAB: BOOKS -->
@@ -429,7 +429,7 @@
     <!-- TAB: BORROW / RETURN -->
     <div id="tab-borrow" class="tab-content">
         <div class="form-panel">
-            <h2>📤 Wypożycz książkę</h2>
+            <h2>Wypożycz książkę</h2>
             <div class="form-row">
                 <div class="form-group">
                     <label>Książka</label>
@@ -443,7 +443,7 @@
             </div>
         </div>
         <div class="form-panel">
-            <h2>📥 Zwróć książkę</h2>
+            <h2>Zwróć książkę</h2>
             <div class="form-row">
                 <div class="form-group">
                     <label>Książka</label>
@@ -461,7 +461,7 @@
     <!-- TAB: ADD -->
     <div id="tab-add" class="tab-content">
         <div class="form-panel">
-            <h2>📕 Dodaj nową książkę</h2>
+            <h2>Dodaj nową książkę</h2>
             <div class="form-row">
                 <div class="form-group">
                     <label>Tytuł</label>
@@ -479,7 +479,7 @@
             </div>
         </div>
         <div class="form-panel">
-            <h2>🧑 Dodaj nowego czytelnika</h2>
+            <h2>Dodaj nowego czytelnika</h2>
             <div class="form-row">
                 <div class="form-group">
                     <label>Imię</label>
@@ -561,15 +561,14 @@
     function renderBooks() {
         const grid = document.getElementById('books-grid');
         if (ksiazki.length === 0) {
-            grid.innerHTML = '<div class="empty-state"><div class="emoji">📚</div><p>Brak książek w bibliotece</p></div>';
+            grid.innerHTML = '<div class="empty-state"><p>Brak książek w bibliotece</p></div>';
             return;
         }
         grid.innerHTML = ksiazki.map(k => `
             <div class="card">
-                <div class="icon-card">📖</div>
                 <h3>${esc(k.tytul)}</h3>
-                <div class="meta">✍️ ${esc(k.autor)}</div>
-                <div class="meta">📄 ${k.liczbaStron} stron</div>
+                <div class="meta">${esc(k.autor)}</div>
+                <div class="meta">${k.liczbaStron} stron</div>
                 <span class="badge ${k.dostepna ? 'available' : 'borrowed'}">
                     ${k.dostepna ? '✓ Dostępna' : '✗ Wypożyczona'}
                 </span>
@@ -581,14 +580,13 @@
     function renderReaders() {
         const grid = document.getElementById('readers-grid');
         if (czytelnicy.length === 0) {
-            grid.innerHTML = '<div class="empty-state"><div class="emoji">👥</div><p>Brak czytelników</p></div>';
+            grid.innerHTML = '<div class="empty-state"><p>Brak czytelników</p></div>';
             return;
         }
         grid.innerHTML = czytelnicy.map(c => `
             <div class="card">
-                <div class="icon-card">🧑</div>
                 <h3>${esc(c.imie)} ${esc(c.nazwisko)}</h3>
-                <div class="meta">🪪 Karta nr: ${c.numerKarty}</div>
+                <div class="meta">Karta nr: ${c.numerKarty}</div>
                 <div class="reader-stats">
                     <span class="count">${c.liczbaWypozyczen}</span>
                     <span class="count-label">wypożyczeń</span>
@@ -605,15 +603,10 @@
         const returnReader = document.getElementById('return-reader');
 
         const availableBooks = ksiazki.filter(k => k.dostepna);
-        const borrowedBooks = ksiazki.filter(k => !k.dostepna);
 
         borrowBook.innerHTML = availableBooks.length
             ? availableBooks.map(k => `<option value="${esc(k.tytul)}">${esc(k.tytul)}</option>`).join('')
             : '<option value="">— brak dostępnych —</option>';
-
-        returnBook.innerHTML = borrowedBooks.length
-            ? borrowedBooks.map(k => `<option value="${esc(k.tytul)}">${esc(k.tytul)}</option>`).join('')
-            : '<option value="">— brak wypożyczonych —</option>';
 
         const readerOptions = czytelnicy.length
             ? czytelnicy.map(c => `<option value="${c.numerKarty}">${esc(c.imie)} ${esc(c.nazwisko)} (${c.numerKarty})</option>`).join('')
@@ -621,7 +614,23 @@
 
         borrowReader.innerHTML = readerOptions;
         returnReader.innerHTML = readerOptions;
+
+        updateReturnBooks();
     }
+
+    function updateReturnBooks() {
+        const returnBook = document.getElementById('return-book');
+        const selectedReader = parseInt(document.getElementById('return-reader').value);
+        const borrowedByReader = ksiazki.filter(k => !k.dostepna && k.wypozyczajacyNumerKarty === selectedReader);
+
+        returnBook.innerHTML = borrowedByReader.length
+            ? borrowedByReader.map(k => `<option value="${esc(k.tytul)}">${esc(k.tytul)}</option>`).join('')
+            : '<option value="">— brak wypożyczonych —</option>';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('return-reader').addEventListener('change', updateReturnBooks);
+    });
 
     // --- ACTIONS ---
     async function wypozycz() {

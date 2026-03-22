@@ -82,10 +82,12 @@ public class BibliotekaSerwer {
     }
 
     private static String ksiazkaToJson(Ksiazka k) {
+        int wypozyczajacyNumerKarty = (k.getWypozyczajacy() != null) ? k.getWypozyczajacy().getNumerKarty() : -1;
         return "{\"tytul\":\"" + escapeJson(k.getTytul()) + "\","
              + "\"autor\":\"" + escapeJson(k.getAutor()) + "\","
              + "\"liczbaStron\":" + k.getLiczbaStron() + ","
-             + "\"dostepna\":" + k.isDostepna() + "}";
+             + "\"dostepna\":" + k.isDostepna() + ","
+             + "\"wypozyczajacyNumerKarty\":" + wypozyczajacyNumerKarty + "}";
     }
 
     private static String czytelnikToJson(Czytelnik c) {
@@ -247,6 +249,11 @@ public class BibliotekaSerwer {
 
             if (ksiazka.isDostepna()) {
                 sendJson(exchange, 400, "{\"error\":\"Książka jest już w bibliotece\"}");
+                return;
+            }
+
+            if (ksiazka.getWypozyczajacy() == null || ksiazka.getWypozyczajacy().getNumerKarty() != czytelnik.getNumerKarty()) {
+                sendJson(exchange, 403, "{\"error\":\"Książka nie może być zwrócona przez tego czytelnika - nie jest jej wypożyczającym.\"}");
                 return;
             }
 
