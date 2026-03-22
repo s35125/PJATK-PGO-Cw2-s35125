@@ -2,14 +2,34 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Ksiazka ksiazka1 = new Ksiazka("Władca Pierścieni", "J.R.R. Tolkien", 1178, true);
+        Ksiazka ksiazka2 = new Ksiazka("Harry Potter i Kamień Filozoficzny", "J.K. Rowling", 328, true);
+        Ksiazka ksiazka3 = new Ksiazka("Wiedźmin: Ostatnie życzenie", "Andrzej Sapkowski", 332, false);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        System.out.println("Test metody wypiszInfo()");
+        ksiazka1.wypiszInfo();
+        System.out.println();
+        ksiazka2.wypiszInfo();
+        System.out.println();
+        ksiazka3.wypiszInfo();
+        System.out.println();
+
+        System.out.println("Test metody wypozycz()");
+        ksiazka1.wypozycz();
+        System.out.println();
+
+        System.out.println("Test metody zwroc()");
+        ksiazka1.zwroc();
+        System.out.println();
+
+        System.out.println("Test wypozyczenia już wypożyczonej książki");
+        ksiazka2.wypozycz();
+        ksiazka2.wypozycz();
+        System.out.println();
+
+        System.out.println("Test zwrotu już dostępnej książki");
+        ksiazka3.zwroc();
     }
+
+
 }
